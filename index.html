@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Smogly · Streetwear</title>
+  <meta name="description" content="Smogly streetwear: hoodies built for the streets.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<div id="header"></div>
+
+<main id="main">
+  <!-- 1. hero slider (slides come from SLIDES in js/main.js) -->
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="New season"></section>
+
+  <!-- 2. new arrivals -->
+  <section class="block">
+    <div class="head"><h2>F/W 27 · New arrivals</h2><a class="more" href="collections.html?c=new-arrivals">View all <i>→</i></a></div>
+    <div class="grid" data-cat="new-arrivals" data-limit="4"></div>
+  </section>
+
+  <!-- 3. bestseller spotlight -->
+  <section class="spot">
+    <div class="spot-img" id="spotImg"></div>
+    <div class="spot-text">
+      <span class="chip">Bestseller</span>
+      <h2>Our signature product</h2>
+      <p>Heavy brushed fleece, a cropped boxy cut and a hood that actually holds its shape. Made with care and loved by everyone who tried it.</p>
+      <a class="btn" id="spotBtn" href="collections.html">Shop now <i>→</i></a>
+    </div>
+  </section>
+
+  <!-- 4. featured products -->
+  <section class="block">
+    <div class="head"><h2>Featured products</h2><a class="more" href="collections.html">View all <i>→</i></a></div>
+    <div class="grid" data-cat="all" data-limit="8"></div>
+  </section>
+
+  <!-- 5. collection bands -->
+  <section class="block band">
+    <div class="head"><h2>Heart Collection</h2><a class="more" href="collections.html?c=heart">View all <i>→</i></a></div>
+    <div class="grid" data-cat="heart" data-limit="4"></div>
+  </section>
+  <section class="block band">
+    <div class="head"><h2>Colour Drop</h2><a class="more" href="collections.html?c=colour">View all <i>→</i></a></div>
+    <div class="grid" data-cat="colour" data-limit="4"></div>
+  </section>
+
+  <!-- 6. brand statement -->
+  <section class="statement">
+    <h2><img class="statement-logo" src="img/logo.png" alt="Smogly" width="1000" height="281" loading="lazy"></h2>
+    <p>Born from the clouds.</p>
+    <a class="btn" href="collections.html">Shop now <i>→</i></a>
+  </section>
+</main>
+
+<div id="footer"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Smogly</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body{background:#07080a}
+    .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--side);background:rgba(10,10,10,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+    .top-l{display:flex;align-items:center;gap:14px}
+    .top .logo-img{height:38px}
+    .role{padding:4px 10px;border:1px solid #555;border-radius:3px;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+    .top-r{display:flex;align-items:center;gap:10px}
+    .btn.sm{height:42px;padding:0 20px;font-size:14px}
+    .btn.ghost{background:none;color:var(--text);border:1px solid #555}
+    .btn.ghost:hover{border-color:var(--y);color:var(--y);filter:none}
+    .wrap{max-width:1320px;margin:0 auto;padding:26px var(--side) 90px}
+    .note{display:flex;gap:10px;align-items:flex-start;margin:0 0 22px;padding:12px 16px;border:1px dashed #555;border-radius:5px;color:var(--mute);font-size:13.5px;line-height:1.55}
+    .note b{color:var(--text)}
+    .tabs{display:flex;gap:6px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+    .tabs button{padding:12px 18px;font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+    .tabs button[aria-selected="true"]{color:var(--text);border-color:var(--y)}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+    .stat{padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+    .stat span{display:block;font-size:12.5px;color:var(--mute)}
+    .stat b{display:block;margin-top:4px;font-family:var(--head);font-size:34px;font-weight:700;line-height:1}
+    .bar{display:flex;gap:12px;margin-bottom:16px}
+    .bar input{flex:1;min-width:0;height:46px;padding:0 14px;background:var(--panel);border:1px solid var(--line);border-radius:4px;font-size:15px}
+    .bar input:focus{outline:none;border-color:var(--y)}
+    .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+    table{width:100%;border-collapse:collapse;min-width:860px}
+    th{padding:12px 16px;text-align:left;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+    td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+    tr:last-child td{border-bottom:0}
+    tr.off td{opacity:.5}
+    tr.off td:last-child,tr.off td:nth-last-child(2){opacity:1}
+    .pcell{display:flex;align-items:center;gap:14px}
+    .pcell img{width:48px;height:60px;object-fit:cover;border-radius:4px;background:#1a1a1a}
+    .pcell b{display:block;font-family:var(--head);font-size:16px;letter-spacing:.03em;text-transform:uppercase}
+    .pcell small{color:var(--mute)}
+    .tags{display:flex;flex-wrap:wrap;gap:5px}
+    .tags i{padding:3px 8px;border:1px solid var(--line);border-radius:3px;font-style:normal;font-size:12px;color:var(--mute)}
+    .cl{display:flex;gap:6px}
+    .cl i{width:16px;height:16px;border-radius:50%;border:1px solid #666}
+    .price{display:flex;align-items:center;gap:6px}
+    .price input{width:96px;height:38px;padding:0 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font-size:14px;font-variant-numeric:tabular-nums}
+    .price input:focus{outline:none;border-color:var(--y)}
+    .price span{color:var(--mute);font-size:12px}
+    .sw{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:var(--mute)}
+    .sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+    .sw i{position:relative;width:38px;height:22px;border-radius:11px;background:#333;transition:background .2s}
+    .sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#bbb;transition:transform .2s,background .2s}
+    .sw input:checked+i{background:#d9d9d9}
+    .sw input:checked+i::after{transform:translateX(16px);background:#111}
+    .sw input:focus-visible+i{outline:2px solid var(--y);outline-offset:3px}
+    .acts{display:flex;gap:8px;justify-content:flex-end}
+    .acts button{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:4px;font-size:13px;font-weight:500;transition:border-color .2s,color .2s}
+    .acts button:hover{border-color:#777}
+    .acts .del:hover{border-color:#b05050;color:#ff9a9a}
+    .empty-row{padding:40px;text-align:center;color:var(--mute)}
+    select.st{height:38px;padding:0 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font-size:13px;color:var(--text)}
+    .pill{display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid #555;font-size:12px}
+
+    /* editor drawer */
+    .drawer.wide{width:min(560px,100%)}
+    .ed{display:grid;gap:18px;padding-bottom:24px}
+    .ed label,.ed .lab{display:grid;gap:7px;font-size:13px;color:var(--mute)}
+    .ed input[type=text],.ed input[type=number],.ed textarea{width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font-size:15px;color:var(--text)}
+    .ed input:focus,.ed textarea:focus{outline:none;border-color:var(--y)}
+    .ed fieldset{margin:0;padding:14px;border:1px solid var(--line);border-radius:5px}
+    .ed legend{padding:0 6px;font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+    .checks{display:flex;flex-wrap:wrap;gap:8px}
+    .checks label{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;color:var(--text);font-size:13.5px;cursor:pointer}
+    .checks label:has(input:checked){border-color:var(--y);background:var(--panel2)}
+    .checks input{accent-color:#d9d9d9}
+    .crow{display:grid;gap:12px;padding:14px;margin-bottom:12px;border:1px solid var(--line);border-radius:5px;background:var(--panel2)}
+    .crow-top{display:flex;gap:10px;align-items:center}
+    .crow-top input[type=text]{flex:1}
+    .crow-top input[type=color]{width:46px;height:44px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+    .crow-top .x{width:40px;height:40px;border-radius:4px;font-size:16px;color:var(--mute)}
+    .crow-top .x:hover{background:#2a1f1f;color:#ff9a9a}
+    .ups{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .up{position:relative;display:grid;gap:6px;cursor:pointer}
+    .up .ph{display:grid;place-items:center;aspect-ratio:4/5;border:1px dashed #666;border-radius:5px;background:var(--bg);overflow:hidden;color:var(--mute);font-size:13px;text-align:center;padding:8px}
+    .up .ph img{width:100%;height:100%;object-fit:cover;display:block}
+    .up:hover .ph{border-color:var(--y)}
+    .up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+    .err{margin:0;color:#ff9a9a;font-size:13.5px}
+    .d-act{display:flex;gap:10px;padding:16px 22px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+    .d-act .btn{flex:1;justify-content:center}
+    .toast{position:fixed;left:50%;bottom:28px;z-index:80;transform:translate(-50%,20px);padding:12px 20px;border-radius:4px;background:var(--metal);color:#0a0a0a;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+    .toast.on{opacity:1;transform:translate(-50%,0)}
+    @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.top .role{display:none}.btn.sm{padding:0 14px}}
+  </style>
+</head>
+<body class="adm">
+<header class="top">
+  <div class="top-l"><img class="logo-img" src="img/logo.png" alt="Smogly" width="1000" height="281"><span class="role">Admin</span></div>
+  <div class="top-r">
+    <a class="btn sm ghost" href="index.html" target="_blank" rel="noopener">View site</a>
+    <button class="btn sm ghost" id="reset">Discard changes</button>
+    <button class="btn sm" id="export">Export to site ↓</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="note"><span>ⓘ</span><span><b>How it works.</b> Edit products here, then press <b>Export to site</b>. Unzip the downloaded file into the site folder (choose Replace) and upload the folder to your hosting. Until you export, changes stay on this computer and the live site does not change.</span></p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="products">Products</button>
+    <button role="tab" aria-selected="false" data-tab="orders">Orders</button>
+  </div>
+
+  <section id="tab-products">
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <input type="search" id="find" placeholder="Search products" aria-label="Search products">
+      <button class="btn sm" id="add">+ Add product</button>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Product</th><th>Collections</th><th>Colours</th><th>Price</th><th>On site</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <section id="tab-orders" hidden>
+    <p class="note" id="orderNote" hidden><span>ⓘ</span><span><b>Sample orders.</b> Real orders appear here once the store is connected to a server.</span></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Order</th><th>Customer</th><th>Deliver to</th><th>Payment</th><th>Total</th><th>Status</th></tr></thead>
+      <tbody id="orders"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer wide" id="editor" aria-label="Edit product">
+  <div class="d-head"><h2 id="edTitle">Add product</h2><button id="edClose" aria-label="Close">✕</button></div>
+  <div class="d-body"><form class="ed" id="edForm" novalidate></form></div>
+  <div class="d-act"><button class="btn ghost" id="edCancel" type="button">Cancel</button><button class="btn" id="edSave" type="button">Save product</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/products.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(() => {
+  // the admin starts from js/products.js, the products the site shows today
+  const SEED = JSON.parse(JSON.stringify(window.SMOGLY_PRODUCTS || []));
+  const SIZES = ['S', 'M', 'L', 'XL'];
+  const CATS = [['new-arrivals', 'New arrivals'], ['black', 'Black'], ['white', 'White'], ['heart', 'Heart prints'], ['colour', 'Colour']];
+  const STATUS = ['New', 'Payment confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+  const KEY = 'smogly-admin-draft';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const money = (n) => 'EGP ' + Number(n).toLocaleString('en-US');
+  const slug = (t) => String(t).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!Array.isArray(data)) data = clone(SEED);
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+  const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 1800); };
+
+  // ---------- products ----------
+  const renderStats = () => {
+    const vis = data.filter((p) => !p.hidden).length;
+    $('#stats').innerHTML = [['Products', data.length], ['Visible on site', vis], ['Hidden', data.length - vis], ['Colours', data.reduce((s, p) => s + p.colours.length, 0)]]
+      .map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('');
+  };
+  const renderRows = () => {
+    const q = $('#find').value.trim().toLowerCase();
+    const list = data.map((p, i) => ({ p, i })).filter(({ p }) => !q || p.name.toLowerCase().includes(q));
+    $('#rows').innerHTML = list.length ? list.map(({ p, i }) => `
+      <tr class="${p.hidden ? 'off' : ''}">
+        <td><div class="pcell"><img src="${esc(p.colours[0] ? p.colours[0].front : '')}" alt=""><div><b>${esc(p.name)}</b><small>${p.sizes.join(' · ')}</small></div></div></td>
+        <td><div class="tags">${p.cats.map((c) => `<i>${esc((CATS.find((x) => x[0] === c) || [0, c])[1])}</i>`).join('') || '<i>None</i>'}</div></td>
+        <td><div class="cl">${p.colours.map((c) => `<i style="background:${esc(c.hex)}" title="${esc(c.n)}"></i>`).join('')}</div></td>
+        <td><div class="price"><input type="number" min="0" step="10" value="${p.price}" data-price="${i}" aria-label="Price of ${esc(p.name)}"><span>EGP</span></div></td>
+        <td><label class="sw"><input type="checkbox" data-vis="${i}" ${p.hidden ? '' : 'checked'} aria-label="Show ${esc(p.name)} on the site"><i></i>${p.hidden ? 'Hidden' : 'Visible'}</label></td>
+        <td><div class="acts"><button data-edit="${i}">Edit</button><button class="del" data-del="${i}">Delete</button></div></td>
+      </tr>`).join('') : '<tr><td colspan="6" class="empty-row">No products found.</td></tr>';
+  };
+  const refresh = () => { renderStats(); renderRows(); };
+
+  $('#find').addEventListener('input', renderRows);
+  document.addEventListener('change', (e) => {
+    const pr = e.target.closest('[data-price]');
+    if (pr) { data[+pr.dataset.price].price = Math.max(0, +pr.value || 0); persist(); toast('Price updated'); return; }
+    const vis = e.target.closest('[data-vis]');
+    if (vis) { data[+vis.dataset.vis].hidden = !vis.checked; persist(); refresh(); toast(vis.checked ? 'Now visible on the site' : 'Hidden from the site'); }
+  });
+  $('#rows').addEventListener('click', (e) => {
+    const ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
+    if (ed) openEditor(+ed.dataset.edit);
+    if (del) { const p = data[+del.dataset.del]; if (confirm(`Delete "${p.name}"? This removes it from the site.`)) { data.splice(+del.dataset.del, 1); persist(); refresh(); toast('Product deleted'); } }
+  });
+
+  // ---------- tabs + orders ----------
+  $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
+    $$('.tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
+    $('#tab-products').hidden = b.dataset.tab !== 'products';
+    $('#tab-orders').hidden = b.dataset.tab !== 'orders';
+  }));
+  const PAY = { cod: 'Cash on delivery', instapay: 'InstaPay', vodafone: 'Vodafone Cash' };
+  let orders = [];
+  try { orders = (JSON.parse(localStorage.getItem('smogly-orders')) || []).map((o) => ({ no: o.no, name: o.customer.name, phone: o.customer.phone, where: `${o.customer.city}, ${o.customer.gov}`, pay: PAY[o.customer.pay] || o.customer.pay, total: o.total, status: 'New' })); } catch (e) {}
+  if (!orders.length) {
+    $('#orderNote').hidden = false;
+    orders = [
+      { no: 'SM350506', name: 'Ahmed Ali', phone: '01012345678', where: 'Nasr City, Cairo', pay: 'Vodafone Cash', total: 1370, status: 'New' },
+      { no: 'SM348112', name: 'Mariam Hassan', phone: '01198765432', where: 'Smouha, Alexandria', pay: 'InstaPay', total: 2770, status: 'Payment confirmed' },
+      { no: 'SM344870', name: 'Omar Khaled', phone: '01234567890', where: 'Mansoura, Dakahlia', pay: 'Cash on delivery', total: 1520, status: 'Shipped' },
+      { no: 'SM341203', name: 'Salma Adel', phone: '01512345678', where: 'Maadi, Cairo', pay: 'InstaPay', total: 1320, status: 'Delivered' },
+    ];
+  }
+  $('#orders').innerHTML = orders.map((o) => `<tr><td><b>${esc(o.no)}</b></td><td>${esc(o.name)}<br><small style="color:var(--mute)">${esc(o.phone)}</small></td><td>${esc(o.where)}</td><td><span class="pill">${esc(o.pay)}</span></td><td>${money(o.total)}</td><td><select class="st" aria-label="Status of ${esc(o.no)}">${STATUS.map((s) => `<option${s === o.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('');
+
+  // ---------- editor ----------
+  const ed = $('#editor'), veil = $('#veil'), form = $('#edForm');
+  let draft = null, editing = -1;
+  const blankColour = () => ({ n: '', hex: '#222222', front: '', back: '' });
+  const closeEditor = () => { ed.classList.remove('open'); veil.classList.remove('open'); document.body.classList.remove('lock'); };
+  const drawForm = (err) => {
+    form.innerHTML = `
+      <label>Name<input type="text" data-f="name" value="${esc(draft.name)}" placeholder="Ribcage Heart Hoodie"></label>
+      <label>Price (EGP)<input type="number" min="0" step="10" data-f="price" value="${draft.price || ''}" placeholder="1300"></label>
+      <label>Description<textarea rows="3" data-f="desc" placeholder="A short line about the fabric, fit and print">${esc(draft.desc)}</textarea></label>
+      <fieldset><legend>Collections</legend><div class="checks">${CATS.map(([k, n]) => `<label><input type="checkbox" data-cat="${k}" ${draft.cats.includes(k) ? 'checked' : ''}>${n}</label>`).join('')}</div></fieldset>
+      <fieldset><legend>Sizes</legend><div class="checks">${SIZES.map((s) => `<label><input type="checkbox" data-size="${s}" ${draft.sizes.includes(s) ? 'checked' : ''}>${s}</label>`).join('')}</div></fieldset>
+      <fieldset><legend>Colours and photos</legend>
+        ${draft.colours.map((c, i) => `<div class="crow">
+          <div class="crow-top"><input type="text" data-cf="n" data-i="${i}" value="${esc(c.n)}" placeholder="Colour name, for example Black" aria-label="Colour name"><input type="color" data-cf="hex" data-i="${i}" value="${esc(c.hex)}" aria-label="Colour"><button type="button" class="x" data-rm="${i}" aria-label="Remove colour">✕</button></div>
+          <div class="ups">${['front', 'back'].map((k) => `<label class="up"><span class="lab">${k === 'front' ? 'Front photo' : 'Back photo'}</span><span class="ph">${c[k] ? `<img src="${esc(c[k])}" alt="">` : 'Click to choose a photo'}</span><input type="file" accept="image/*" data-up="${k}" data-i="${i}"></label>`).join('')}</div></div>`).join('')}
+        <button type="button" class="btn sm ghost" data-addc>+ Add another colour</button>
+      </fieldset>
+      <label class="sw"><input type="checkbox" data-f="visible" ${draft.hidden ? '' : 'checked'}><i></i>Show this product on the site</label>
+      ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}`;
+  };
+  const openEditor = (i) => {
+    editing = i;
+    draft = i >= 0 ? clone(data[i]) : { id: '', name: '', price: 0, cats: [], sizes: [...SIZES], hidden: false, desc: '', colours: [blankColour()] };
+    $('#edTitle').textContent = i >= 0 ? 'Edit product' : 'Add product';
+    drawForm();
+    ed.classList.add('open'); veil.classList.add('open'); document.body.classList.add('lock');
+  };
+  $('#add').addEventListener('click', () => openEditor(-1));
+  $('#edClose').addEventListener('click', closeEditor); $('#edCancel').addEventListener('click', closeEditor); veil.addEventListener('click', closeEditor);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEditor(); });
+
+  // resize every uploaded photo to a 1000 px wide JPEG so the site stays fast
+  const toJpeg = (file) => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onerror = rej;
+    r.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => {
+      const w = Math.min(1000, im.width), h = Math.round(im.height * w / im.width);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+      res(c.toDataURL('image/jpeg', 0.86)); }; im.src = r.result; };
+    r.readAsDataURL(file);
+  });
+  form.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.dataset.f === 'name') draft.name = t.value;
+    if (t.dataset.f === 'price') draft.price = +t.value || 0;
+    if (t.dataset.f === 'desc') draft.desc = t.value;
+    if (t.dataset.cf) draft.colours[+t.dataset.i][t.dataset.cf] = t.value;
+  });
+  form.addEventListener('change', async (e) => {
+    const t = e.target;
+    if (t.dataset.cat) draft.cats = CATS.map((c) => c[0]).filter((k) => (k === t.dataset.cat ? t.checked : draft.cats.includes(k)));
+    if (t.dataset.size) draft.sizes = SIZES.filter((s) => (s === t.dataset.size ? t.checked : draft.sizes.includes(s)));
+    if (t.dataset.f === 'visible') draft.hidden = !t.checked;
+    if (t.dataset.up && t.files[0]) {
+      try { const url = await toJpeg(t.files[0]); draft.colours[+t.dataset.i][t.dataset.up] = url; t.closest('.up').querySelector('.ph').innerHTML = `<img src="${url}" alt="">`; }
+      catch (err) { toast('That file could not be read as a photo'); }
+    }
+  });
+  form.addEventListener('click', (e) => {
+    if (e.target.closest('[data-addc]')) { draft.colours.push(blankColour()); drawForm(); }
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { if (draft.colours.length > 1) { draft.colours.splice(+rm.dataset.rm, 1); drawForm(); } else toast('A product needs at least one colour'); }
+  });
+  $('#edSave').addEventListener('click', () => {
+    const bad = !draft.name.trim() ? 'Please enter the product name.'
+      : !(draft.price > 0) ? 'Please enter a price.'
+      : !draft.sizes.length ? 'Choose at least one size.'
+      : draft.colours.some((c) => !c.n.trim()) ? 'Every colour needs a name.'
+      : draft.colours.some((c) => !c.front || !c.back) ? 'Every colour needs a front photo and a back photo.' : '';
+    if (bad) { drawForm(bad); $('.d-body', ed).scrollTop = 1e5; return; }
+    draft.name = draft.name.trim();
+    if (editing >= 0) data[editing] = draft;
+    else { let id = slug(draft.name) || 'product', n = 2; while (data.some((p) => p.id === id)) id = slug(draft.name) + '-' + n++; draft.id = id; data.push(draft); }
+    persist(); refresh(); closeEditor(); toast(editing >= 0 ? 'Product saved' : 'Product added');
+  });
+
+  // ---------- export ----------
+  $('#export').addEventListener('click', async () => {
+    if (!window.JSZip) { toast('Export needs an internet connection to load its ZIP tool'); return; }
+    const zip = new JSZip(), out = clone(data);
+    out.forEach((p) => p.colours.forEach((c) => ['front', 'back'].forEach((k) => {
+      if (String(c[k]).startsWith('data:')) { const path = `img/${p.id}-${slug(c.n)}-${k}.jpg`; zip.file(path, c[k].split(',')[1], { base64: true }); c[k] = path; }
+    })));
+    zip.file('js/products.js', `// Generated by admin.html on ${new Date().toISOString().slice(0, 10)}\nwindow.SMOGLY_PRODUCTS = ${JSON.stringify(out, null, 2)};\n`);
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'smogly-update.zip'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Downloaded smogly-update.zip');
+  });
+
+  $('#reset').addEventListener('click', () => { if (confirm('Discard all changes and go back to the products that are live on the site?')) { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); } });
+
+  refresh();
+})();
+</script>
+</body>
+</html>

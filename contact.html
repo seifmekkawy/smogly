@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact us · Smogly</title>
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<div id="header"></div>
+
+<main id="main">
+  <section class="page-head"><h1>Contact us</h1><p>Questions about an order, sizing or a drop? Write to us.</p></section>
+  <section class="block contact">
+    <div class="contact-info">
+      <h2>Talk to us</h2>
+      <p>Email<br><a href="mailto:hello@smogly.com">hello@smogly.com</a></p>
+      <p>Instagram<br><a href="#">@smogly</a></p>
+      <p>Hours<br>Sat to Thu, 10:00 to 18:00</p>
+    </div>
+    <form class="form" id="contactForm">
+      <label>Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Message<textarea name="msg" rows="6" required></textarea></label>
+      <button class="btn" type="submit">Send message <i>→</i></button>
+      <p class="note" id="formNote" role="status" hidden>Thanks, your message is ready to send. We reply within 24 hours.</p>
+    </form>
+  </section>
+</main>
+
+<div id="footer"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

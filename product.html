@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Product · Smogly</title>
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="product">
+<div id="header"></div>
+
+<main id="main">
+  <!-- product, colours, sizes: built from PRODUCTS in js/main.js -->
+  <section class="pdp" id="pdp" aria-live="polite"></section>
+
+  <section class="block">
+    <div class="head"><h2>You may also like</h2><a class="more" href="collections.html">View all <i>→</i></a></div>
+    <div class="grid" id="related"></div>
+  </section>
+</main>
+
+<div id="footer"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
